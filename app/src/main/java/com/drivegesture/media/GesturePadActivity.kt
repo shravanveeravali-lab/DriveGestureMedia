@@ -45,6 +45,7 @@ class GesturePadActivity : AppCompatActivity() {
     private val stateListener: (DrivingStateMonitor.State) -> Unit = { state ->
         runOnUiThread {
             updateTrackDisplay(state)
+            animationView.setAmbientPlaying(state.isMediaPlaying)
             if (state.isMediaPlaying) {
                 pausedByUserGesture = false
             }

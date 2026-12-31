@@ -19,15 +19,35 @@
     <string name="btn_anim_style_format">Animation: %1$s</string>
     <string name="btn_glow_color_default">Glow Color: Electric Cyan</string>
     <string name="btn_glow_color_format">Glow Color: %1$s</string>
+    <string name="btn_trail_style_default">Trail Style: Smooth Ribbon</string>
+    <string name="btn_trail_style_format">Trail Style: %1$s</string>
     <string name="pref_swipe_trail">Show glowing finger swipe trail</string>
+    <string name="pref_edge_light_overlay">Bezel edge-light flash on swipe</string>
+    <string name="pref_album_art_color">Sync glow color to album art</string>
+    <string name="pref_ambient_visualizer">Ambient equalizer (uses more battery)</string>
+    <string name="pref_anim_speed">Animation speed</string>
+    <string name="pref_icon_scale">Icon size</string>
+    <string name="pref_glow_intensity">Glow intensity</string>
+    <string name="pref_trail_length">Trail length</string>
     <string name="dialog_anim_style_title">Choose Animation Style</string>
     <string name="dialog_glow_color_title">Choose Glow Color</string>
+    <string name="dialog_trail_style_title">Choose Finger Trail Style</string>
 
     <string name="anim_neon_glow">Neon Glow (Outline)</string>
     <string name="anim_pulse_ring">Pulse Ring (Sonar)</string>
     <string name="anim_slide_shift">Slide Shift (Directional)</string>
     <string name="anim_wave_bars">Wave Bars (Equalizer)</string>
     <string name="anim_minimal_fade">Minimal Fade (Lowest Power)</string>
+    <string name="anim_edge_light">Bezel Edge-Light Flash</string>
+    <string name="anim_double_chevron">Double-Chevron Flow</string>
+    <string name="anim_galaxy_orbit">Galaxy Orbit</string>
+    <string name="anim_warp_streaks">Warp Streaks</string>
+    <string name="anim_liquid_bloom">Liquid Bloom</string>
+
+    <string name="trail_ribbon">Smooth Ribbon</string>
+    <string name="trail_laser">Precision Laser</string>
+    <string name="trail_stardust">Stardust Dots</string>
+    <string name="trail_lightning">Electric Lightning</string>
 
     <string name="color_cyan">Electric Cyan</string>
     <string name="color_electric_blue">Neon Blue</string>

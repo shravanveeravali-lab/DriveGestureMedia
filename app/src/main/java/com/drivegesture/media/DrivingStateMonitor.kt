@@ -13,6 +13,7 @@ object DrivingStateMonitor {
         val isMediaPlaying: Boolean = false,
         val trackTitle: String = "",
         val trackArtist: String = "",
+        val albumAccentColor: Int = 0,
         val isServiceRunning: Boolean = false
     ) {
         fun shouldActivate(context: Context): Boolean {
@@ -44,17 +45,25 @@ object DrivingStateMonitor {
         notifyListeners()
     }
 
-    fun updatePlayback(isPlaying: Boolean, title: String? = null, artist: String? = null) {
+    fun updatePlayback(
+        isPlaying: Boolean,
+        title: String? = null,
+        artist: String? = null,
+        albumAccentColor: Int? = null
+    ) {
         val newTitle = title ?: currentState.trackTitle
         val newArtist = artist ?: currentState.trackArtist
+        val newAccent = albumAccentColor ?: currentState.albumAccentColor
         if (currentState.isMediaPlaying == isPlaying &&
             currentState.trackTitle == newTitle &&
-            currentState.trackArtist == newArtist
+            currentState.trackArtist == newArtist &&
+            currentState.albumAccentColor == newAccent
         ) return
         currentState = currentState.copy(
             isMediaPlaying = isPlaying,
             trackTitle = newTitle,
-            trackArtist = newArtist
+            trackArtist = newArtist,
+            albumAccentColor = newAccent
         )
         notifyListeners()
     }

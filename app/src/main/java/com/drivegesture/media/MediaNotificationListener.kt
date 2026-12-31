@@ -2,6 +2,8 @@ package com.drivegesture.media
 
 import android.content.ComponentName
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
@@ -80,7 +82,12 @@ class MediaNotificationListener : NotificationListenerService() {
 
     private fun pushState(controller: MediaController?) {
         if (controller == null) {
-            DrivingStateMonitor.updatePlayback(isPlaying = false, title = "", artist = "")
+            DrivingStateMonitor.updatePlayback(
+                isPlaying = false,
+                title = "",
+                artist = "",
+                albumAccentColor = 0
+            )
             return
         }
         val state = controller.playbackState?.state
@@ -88,7 +95,44 @@ class MediaNotificationListener : NotificationListenerService() {
         val meta = controller.metadata
         val title = meta?.getString(MediaMetadata.METADATA_KEY_TITLE).orEmpty()
         val artist = meta?.getString(MediaMetadata.METADATA_KEY_ARTIST).orEmpty()
-        DrivingStateMonitor.updatePlayback(isPlaying, title, artist)
+        val artColor = if (AppPrefs.albumArtColorEnabled(this)) {
+            extractVibrantColor(meta)
+        } else {
+            0
+        }
+        DrivingStateMonitor.updatePlayback(isPlaying, title, artist, artColor)
+    }
+
+    /** Samples a tiny downscaled bitmap once per metadata update — negligible CPU/battery. */
+    private fun extractVibrantColor(meta: MediaMetadata?): Int {
+        if (meta == null) return 0
+        val bmp = meta.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+            ?: meta.getBitmap(MediaMetadata.METADATA_KEY_ART)
+            ?: meta.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
+            ?: return 0
+        return try {
+            val tiny = Bitmap.createScaledBitmap(bmp, 8, 8, true)
+            val hsv = FloatArray(3)
+            var bestColor = 0
+            var bestScore = -1f
+            for (y in 0 until tiny.height) {
+                for (x in 0 until tiny.width) {
+                    val px = tiny.getPixel(x, y)
+                    Color.colorToHSV(px, hsv)
+                    val score = hsv[1] * hsv[2]
+                    if (score > bestScore && hsv[2] > 0.25f) {
+                        bestScore = score
+                        hsv[1] = hsv[1].coerceIn(0.65f, 1.0f)
+                        hsv[2] = hsv[2].coerceIn(0.85f, 1.0f)
+                        bestColor = Color.HSVToColor(hsv)
+                    }
+                }
+            }
+            if (tiny !== bmp) tiny.recycle()
+            bestColor
+        } catch (_: Exception) {
+            0
+        }
     }
 
     private fun cleanup() {
