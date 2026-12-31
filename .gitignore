@@ -1,0 +1,15 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.iml
+
+# IDE files
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

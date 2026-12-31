@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Drive Gesture Media</string>
+    <string name="app_subtitle">AMOLED lock-screen swipe controls for driving</string>
+    <string name="tile_label">Drive Gestures</string>
+    <string name="notification_listener_label">Drive Gesture Media Controller</string>
+
+    <string name="pref_master_toggle">Enable Driving Gesture Mode</string>
+    <string name="section_activation">ACTIVATION &amp; BATTERY</string>
+    <string name="pref_trigger_playing">Active when music is playing</string>
+    <string name="pref_trigger_bluetooth">Active when Bluetooth audio is connected</string>
+    <string name="pref_haptic">Haptic feedback on swipe</string>
+    <string name="pref_show_track">Show dim track title</string>
+    <string name="pref_show_gesture_text">Show gesture hints &amp; labels</string>
+    <string name="pref_pad_brightness">Pad brightness (OLED)</string>
+
+    <string name="section_animation">ANIMATION &amp; GLOW (TAP PREVIEW)</string>
+    <string name="btn_anim_style_default">Animation: Neon Glow</string>
+    <string name="btn_anim_style_format">Animation: %1$s</string>
+    <string name="btn_glow_color_default">Glow Color: Electric Cyan</string>
+    <string name="btn_glow_color_format">Glow Color: %1$s</string>
+    <string name="pref_swipe_trail">Show glowing finger swipe trail</string>
+    <string name="dialog_anim_style_title">Choose Animation Style</string>
+    <string name="dialog_glow_color_title">Choose Glow Color</string>
+
+    <string name="anim_neon_glow">Neon Glow (Outline)</string>
+    <string name="anim_pulse_ring">Pulse Ring (Sonar)</string>
+    <string name="anim_slide_shift">Slide Shift (Directional)</string>
+    <string name="anim_wave_bars">Wave Bars (Equalizer)</string>
+    <string name="anim_minimal_fade">Minimal Fade (Lowest Power)</string>
+
+    <string name="color_cyan">Electric Cyan</string>
+    <string name="color_electric_blue">Neon Blue</string>
+    <string name="color_ultraviolet">Ultraviolet</string>
+    <string name="color_magenta">Neon Magenta</string>
+    <string name="color_crimson">Crimson Glow</string>
+    <string name="color_sunset_orange">Sunset Orange</string>
+    <string name="color_amber">Solar Amber</string>
+    <string name="color_emerald">Emerald Green</string>
+    <string name="color_acid_lime">Acid Lime</string>
+    <string name="color_white">Ice White</string>
+    <string name="color_rainbow">Prism Rainbow (Dynamic)</string>
+
+    <string name="section_setup">DEVICE PERMISSIONS</string>
+    <string name="btn_notif_access">Grant Notification Access (Media Control)</string>
+    <string name="btn_overlay_access">Allow Display Over Other Apps (Optional)</string>
+    <string name="btn_battery_settings">Disable Battery Restriction (Recommended)</string>
+    <string name="btn_test_pad">Test Gesture Pad Now</string>
+
+    <string name="status_bt_connected">Bluetooth Audio: Connected</string>
+    <string name="status_bt_disconnected">Bluetooth Audio: Disconnected</string>
+    <string name="status_media_playing">Media: Playing</string>
+    <string name="status_media_playing_track">Media: Playing — %1$s</string>
+    <string name="status_media_idle">Media: Idle / Paused</string>
+    <string name="status_notif_granted">Notification Access: Granted</string>
+    <string name="status_notif_missing">Notification Access: Required for track info &amp; reliable control</string>
+    <string name="status_overlay_granted">Display Over Other Apps: Granted</string>
+    <string name="status_overlay_optional">Display Over Other Apps: Optional (faster lock-screen launch)</string>
+
+    <string name="channel_monitor_name">Driving Mode Status</string>
+    <string name="channel_monitor_desc">Keeps event-driven Bluetooth and media listeners active</string>
+    <string name="channel_pad_name">Lock-Screen Gesture Pad</string>
+    <string name="channel_pad_desc">Launches the black swipe pad when locking while driving</string>
+
+    <string name="notif_status_armed">Armed — lock screen to use swipe gestures</string>
+    <string name="notif_status_standby">Standby — waiting for Bluetooth audio or playback</string>
+    <string name="pad_notification_title">Drive Gesture Pad Ready</string>
+    <string name="pad_notification_text">Tap to open black lock-screen media controls</string>
+    <string name="action_disable">Disable</string>
+    <string name="action_close_pad">Close Pad</string>
+
+    <string name="gesture_previous">Previous Track</string>
+    <string name="gesture_next">Next Track</string>
+    <string name="gesture_pause">Paused</string>
+    <string name="gesture_play">Playing</string>
+    <string name="pad_hint">← Prev   •   Next →\n↑ Pause   •   Play ↓\nDouble-tap for Lock Screen</string>
+    <string name="gesture_summary">Swipe Left: Previous  |  Swipe Right: Next\nSwipe Up: Pause  |  Swipe Down: Play</string>
+    <string name="toast_permissions_needed">Bluetooth &amp; notification permissions are needed to run the monitor.</string>
+</resources>
